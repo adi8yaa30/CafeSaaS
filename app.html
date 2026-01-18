@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CafeIQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+    <div id="app-root">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">Cafe<span class="highlight">IQ</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="overview"><i class="fa-solid fa-chart-line"></i> Overview</a>
+                <a href="#" class="nav-item" data-view="inventory"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+                <a href="#" class="nav-item" data-view="predictions"><i class="fa-solid fa-wand-magic-sparkles"></i> Predictions</a>
+                <a href="#" class="nav-item" data-view="alerts"><i class="fa-solid fa-bell"></i> Alerts <span class="badge" style="background:#EF4444;color:white;padding:2px 6px;border-radius:10px;font-size:0.7rem;">2</span></a>
+                <a href="#" class="nav-item" data-view="purchasing"><i class="fa-solid fa-clipboard-list"></i> Purchase List</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">OM</div>
+                    <div class="user-info">
+                        <span style="font-weight:600;">Owner Mode</span>
+                        <span class="role">Pro Plan</span>
+                    </div>
+                    <button id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="cafe-selector-wrapper">
+                    <i class="fa-solid fa-store"></i>
+                    <select id="cafe-selector">
+                        <option value="brew_bun">Brew & Bun (Indiranagar)</option>
+                        <option value="beanbox">BeanBox (Koramangala)</option>
+                        <option value="cafenook">Cafe Nook (Whitefield)</option>
+                    </select>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-sm btn-primary" id="simulate-sale-btn"><i class="fa-solid fa-plus"></i> Simulate Sale</button>
+                    <button class="btn btn-sm btn-outline" id="start-tour-btn">Start Tour</button>
+                    <div class="date-display" id="current-date"></div>
+                </div>
+            </header>
+
+            <div id="view-container" class="content-wrapper">
+                </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal hidden" id="modal-delivery">
+            <div class="modal-header">
+                <h3>Add Delivery</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Ingredient</label>
+                    <select id="delivery-ingredient" class="input"></select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity Added</label>
+                    <input type="number" id="delivery-qty" class="input" placeholder="e.g. 10">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirm-delivery">Add Stock</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="script-overlay" class="script-card hidden">
+        <div class="script-header">
+            <span>🎤 Demo Script</span>
+            <button id="close-script">&times;</button>
+        </div>
+        <div id="script-text"></div>
+    </div>
+    <button id="script-toggle" class="fab" title="Toggle Demo Script">🎤</button>
+
+    <div id="toast-container"></div>
+
+    <div id="tour-overlay" class="hidden">
+        <div class="tour-highlight"></div>
+        <div class="tour-tooltip">
+            <h4 id="tour-title" style="margin-bottom:0.5rem;">Title</h4>
+            <p id="tour-text" style="color:#64748B;font-size:0.9rem;margin-bottom:1rem;">Desc</p>
+            <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                <button class="btn btn-sm btn-outline" id="tour-skip">Skip</button>
+                <button class="btn btn-sm btn-primary" id="tour-next">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
